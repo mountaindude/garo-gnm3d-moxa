@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.4](https://github.com/mountaindude/garo-gnm3d-moxa/compare/garo-gnm3d-moxa-v1.0.3...garo-gnm3d-moxa-v1.0.4) (2026-12-21)
+
+
+### Bug Fixes
+
+* **docker:** build the image on Node.js 26 ([2e23551](https://github.com/mountaindude/garo-gnm3d-moxa/commit/2e2355176847114472cf6916481b653c0cf517e5))
+
 ## [1.0.3](https://github.com/mountaindude/garo-gnm3d-moxa/compare/garo-gnm3d-moxa-v1.0.2...garo-gnm3d-moxa-v1.0.3) (2024-01-08)
 
 
