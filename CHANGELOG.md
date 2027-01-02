@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.5](https://github.com/mountaindude/garo-gnm3d-moxa/compare/garo-gnm3d-moxa-v1.0.4...garo-gnm3d-moxa-v1.0.5) (2027-01-02)
+
+
+### Bug Fixes
+
+* keep running when the Moxa gateway times out ([f8672e1](https://github.com/mountaindude/garo-gnm3d-moxa/commit/f8672e1cff2f5ea6815594e9b0a87785ad45d71f))
+
 ## [1.0.4](https://github.com/mountaindude/garo-gnm3d-moxa/compare/garo-gnm3d-moxa-v1.0.3...garo-gnm3d-moxa-v1.0.4) (2026-12-21)
 
 
