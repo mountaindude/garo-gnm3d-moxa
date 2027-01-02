@@ -1,6 +1,11 @@
 const globals = require('./globals');
 const slack = require('./slack');
 
+// InfluxDB stores tag values as strings, and the influx library refuses anything else since 5.13.4
+function toStringTags(tags) {
+    return Object.fromEntries(Object.entries(tags).map(([key, value]) => [key, String(value)]));
+}
+
 function postStatusToInfluxdb(energyData, influxTags) {
     // Build tags structure that will be passed to InfluxDB
     globals.logger.debug(`ENERGY DATA: Tags sent to InfluxDB: ${JSON.stringify(influxTags)}`);
@@ -10,7 +15,7 @@ function postStatusToInfluxdb(energyData, influxTags) {
         .writePoints([
             {
                 measurement: globals.config.get('EnergyMonitor.influxdbConfig.measurementName'),
-                tags: influxTags,
+                tags: toStringTags(influxTags),
                 fields: {
                     // System variables
                     v_ln_sys: energyData.v_ln_sys,
@@ -94,7 +99,7 @@ function postMemoryUsageToInfluxdb(memory, influxTags) {
         .writePoints([
             {
                 measurement: 'memory_usage',
-                tags: influxTags,
+                tags: toStringTags(influxTags),
                 fields: {
                     heap_used: memory.heapUsed,
                     heap_total: memory.heapTotal,
