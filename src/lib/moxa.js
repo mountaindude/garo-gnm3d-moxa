@@ -17,10 +17,12 @@ async function extractFromMoxa() {
         };
 
         let currStatus = {};
+        // Set before connecting, so that it limits the connection attempt too
+        client.setTimeout(1500);
+
         // Open connection to a Moxa ASCII tcp endpoint
         await client.connectTelnet(globals.config.get('EnergyMonitor.moxa.host'), { port: globals.config.get('EnergyMonitor.moxa.port') });
         await client.setID(globals.config.get('EnergyMonitor.moxa.deviceId'));
-        await client.setTimeout(1500);
 
         // System variables
         let data = await client.readInputRegisters(0x102, 20);
@@ -114,7 +116,10 @@ async function extractFromMoxa() {
         globals.logger.error(`MOXA: Error reading energy data ${err}`);
         globals.logger.error(`MOXA: Error reading energy data ${JSON.stringify(err, null, 2)}`);
     } finally {
-        client.close();
+        // Not client.close(): without a callback it returns a promise, which is rejected when the gateway doesn't
+        // answer the hang-up either. Nothing handled that rejection, so Node.js stopped the whole app.
+        // destroy() closes the socket at once, without waiting for the gateway.
+        client.destroy(() => {});
     }
 }
 
