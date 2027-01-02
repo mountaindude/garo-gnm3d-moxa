@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.6](https://github.com/mountaindude/garo-gnm3d-moxa/compare/garo-gnm3d-moxa-v1.0.5...garo-gnm3d-moxa-v1.0.6) (2027-01-02)
+
+
+### Bug Fixes
+
+* save readings again with influx 5.13.4 ([0ce4ef3](https://github.com/mountaindude/garo-gnm3d-moxa/commit/0ce4ef3bedeb22ded161f876b068d68a82139f4a))
+
 ## [1.0.5](https://github.com/mountaindude/garo-gnm3d-moxa/compare/garo-gnm3d-moxa-v1.0.4...garo-gnm3d-moxa-v1.0.5) (2027-01-02)
 
 
