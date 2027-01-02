@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.7](https://github.com/mountaindude/garo-gnm3d-moxa/compare/garo-gnm3d-moxa-v1.0.6...garo-gnm3d-moxa-v1.0.7) (2027-01-02)
+
+
+### Bug Fixes
+
+* **docker:** install the exact library versions in the lockfile ([1a34046](https://github.com/mountaindude/garo-gnm3d-moxa/commit/1a340468ab8f5651a44ef127289afc38a3e2cb4a))
+
 ## [1.0.6](https://github.com/mountaindude/garo-gnm3d-moxa/compare/garo-gnm3d-moxa-v1.0.5...garo-gnm3d-moxa-v1.0.6) (2027-01-02)
 
 
