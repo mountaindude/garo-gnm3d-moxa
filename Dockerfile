@@ -9,8 +9,9 @@ LABEL description="Reads energy data from a Garo GNM3D 3-phase energy meter with
 WORKDIR /nodeapp
 
 # Install app dependencies separately (creating a separate layer for node_modules, effectively caching them between image rebuilds)
-COPY package.json .
-RUN npm install
+# npm ci installs exactly the versions in package-lock.json, so a rebuild can't pull in untested ones
+COPY package.json package-lock.json ./
+RUN npm ci
 
 # Copy app's source files
 COPY . .
